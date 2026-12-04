@@ -25,9 +25,9 @@
     // Builder options and example prices.
     const groups = [
         { key: 'size', title: 'Choose your size', type: 'radio', options: [
-                ['mini', 'Mini', 0, null, '6 inches'],
-                ['regular', 'Regular', 0, null, '9 inches'],
-                ['stacked', 'STACKED', 0, null, '14 inches'],
+                ['mini', 'Mini', 6.95, null, '6 inches'],
+                ['regular', 'Regular', 11.95, null, '9 inches'],
+                ['stacked', 'STACKED', 17.95, null, '14 inches'],
                 ['flour', 'Flour Wrap', 0, null, 'Tortilla wrap']
             ] },
         { key: 'bread', title: 'Choose your bread', hint: 'White or whole wheat for subs and flour wraps.', type: 'radio', options: [
@@ -37,31 +37,436 @@
         { key: 'lettuceWrap', title: 'Bread-free option', type: 'checkbox', options: [
                 ['wrap', 'Lettuce wrap', 0, 'lettuce']
             ] },
-        { key: 'proteins', title: 'Pick your proteins', hint: 'Choose one or stack multiple meats.', type: 'checkbox', options: [
-                ['turkey', 'Deli turkey', 2.5, 'turkey'],
-                ['chicken', 'Grilled chicken', 3, 'chicken'],
-                ['beef', 'Roast beef', 3.5, 'beef']
-            ] },
-        { key: 'cheeses', title: 'Add your cheeses', hint: 'Layer one cheese or stack a mix.', type: 'checkbox', options: [
-                ['provolone', 'Provolone', 1, 'provolone'],
-                ['cheddar', 'Cheddar', 1, 'cheddar']
-            ] },
-        { key: 'toppings', title: 'Load up the toppings', hint: 'Choose as many as you like.', type: 'checkbox', options: [
-                ['lettuce', 'Lettuce', 0, 'lettuce'],
-                ['tomato', 'Tomato', 0, 'tomato'],
-                ['pickles', 'Pickles', 0, 'pickles']
-            ] },
-        { key: 'extras', title: 'Stack it higher', hint: 'Pile it on if you want even more.', type: 'checkbox', options: [
-                ['doubleMeat', 'Double selected meats', 3],
-                ['doubleCheese', 'Double selected cheeses', 1.5]
-            ] }
+        {
+            "key": "proteins",
+            "title": "Pick your proteins",
+            "type": "checkbox",
+            "hint": "Choose as many as you like.",
+            "options": [
+                [
+                    "turkey",
+                    "Turkey",
+                    1.5,
+                    "turkey"
+                ],
+                [
+                    "deluxe-ham",
+                    "Deluxe Ham",
+                    1.5,
+                    null
+                ],
+                [
+                    "mortadella",
+                    "Mortadella",
+                    1.5,
+                    null
+                ],
+                [
+                    "genoa-salami",
+                    "Genoa Salami",
+                    1.5,
+                    null
+                ],
+                [
+                    "pepperoni",
+                    "Pepperoni",
+                    1.5,
+                    null
+                ],
+                [
+                    "sliced-boiled-egg",
+                    "Sliced Boiled Egg",
+                    1.5,
+                    null
+                ],
+                [
+                    "roast-chicken",
+                    "Roast Chicken",
+                    2.5,
+                    "chicken"
+                ],
+                [
+                    "honey-maple-turkey",
+                    "Honey Maple Turkey",
+                    2.5,
+                    "turkey"
+                ],
+                [
+                    "roast-beef",
+                    "Roast Beef",
+                    2.5,
+                    "beef"
+                ],
+                [
+                    "pastrami",
+                    "Pastrami",
+                    2.5,
+                    null
+                ],
+                [
+                    "sweet-capicola",
+                    "Sweet Capicola",
+                    2.5,
+                    null
+                ],
+                [
+                    "hot-capicola",
+                    "Hot Capicola",
+                    2.5,
+                    null
+                ],
+                [
+                    "bacon",
+                    "Bacon",
+                    2.5,
+                    null
+                ],
+                [
+                    "egg-salad",
+                    "Egg Salad",
+                    2.5,
+                    null
+                ],
+                [
+                    "tuna-salad",
+                    "Tuna Salad",
+                    2.5,
+                    null
+                ],
+                [
+                    "chicken-salad",
+                    "Chicken Salad",
+                    2.5,
+                    null
+                ],
+                [
+                    "chickpea-salad",
+                    "Chickpea Salad",
+                    2.5,
+                    null
+                ],
+                [
+                    "marinated-tofu",
+                    "Marinated Tofu",
+                    2.5,
+                    null
+                ]
+            ]
+        },
+        {
+            "key": "cheeses",
+            "title": "Add your cheeses",
+            "type": "checkbox",
+            "hint": "Choose as many as you like.",
+            "options": [
+                [
+                    "american",
+                    "American",
+                    1.25,
+                    null
+                ],
+                [
+                    "provolone",
+                    "Provolone",
+                    1.25,
+                    "provolone"
+                ],
+                [
+                    "pepper-jack",
+                    "Pepper Jack",
+                    1.25,
+                    null
+                ],
+                [
+                    "swiss",
+                    "Swiss",
+                    1.25,
+                    null
+                ],
+                [
+                    "shredded-parmesan",
+                    "Shredded Parmesan",
+                    1.25,
+                    null
+                ],
+                [
+                    "fresh-mozzarella",
+                    "Fresh Mozzarella",
+                    1.5,
+                    null
+                ],
+                [
+                    "vegan-cheddar",
+                    "Vegan Cheddar",
+                    1.5,
+                    "cheddar"
+                ],
+                [
+                    "vegan-mozzarella",
+                    "Vegan Mozzarella",
+                    1.5,
+                    null
+                ]
+            ]
+        },
+        {
+            "key": "toppings",
+            "title": "Load up the toppings",
+            "type": "checkbox",
+            "hint": "Choose as many as you like.",
+            "options": [
+                [
+                    "lettuce",
+                    "Lettuce",
+                    0,
+                    "lettuce"
+                ],
+                [
+                    "tomato",
+                    "Tomato",
+                    0,
+                    "tomato"
+                ],
+                [
+                    "onion",
+                    "Onion",
+                    0,
+                    null
+                ],
+                [
+                    "salt-&-pepper",
+                    "Salt & Pepper",
+                    0,
+                    null
+                ],
+                [
+                    "spinach",
+                    "Spinach",
+                    0.25,
+                    null
+                ],
+                [
+                    "arugula",
+                    "Arugula",
+                    0.25,
+                    null
+                ],
+                [
+                    "red-cabbage",
+                    "Red Cabbage",
+                    0.25,
+                    null
+                ],
+                [
+                    "cucumber",
+                    "Cucumber",
+                    0.25,
+                    null
+                ],
+                [
+                    "pickles",
+                    "Pickles",
+                    0.25,
+                    "pickles"
+                ],
+                [
+                    "sweet-peppers",
+                    "Sweet Peppers",
+                    0.5,
+                    null
+                ],
+                [
+                    "spicy-peppers",
+                    "Spicy Peppers",
+                    0.5,
+                    null
+                ],
+                [
+                    "semi-dried-tomatoes",
+                    "Semi Dried Tomatoes",
+                    0.5,
+                    null
+                ],
+                [
+                    "pickled-jalapeños",
+                    "Pickled Jalapeños",
+                    0.5,
+                    null
+                ],
+                [
+                    "sour-cream-n’-onion-chips",
+                    "Sour Cream N’ Onion Chips",
+                    0.5,
+                    null
+                ],
+                [
+                    "coleslaw",
+                    "Coleslaw",
+                    1,
+                    null
+                ],
+                [
+                    "olive-salad",
+                    "Olive Salad",
+                    1,
+                    null
+                ],
+                [
+                    "avocado",
+                    "Avocado",
+                    1,
+                    null
+                ]
+            ]
+        },
+        {
+            "key": "sauces",
+            "title": "Get saucy",
+            "type": "checkbox",
+            "hint": "Choose as many as you like.",
+            "options": [
+                [
+                    "mayo",
+                    "Mayo",
+                    0.25,
+                    null
+                ],
+                [
+                    "ranch",
+                    "Ranch",
+                    0.25,
+                    null
+                ],
+                [
+                    "oil-n’-vinegar",
+                    "Oil N’ Vinegar",
+                    0.25,
+                    null
+                ],
+                [
+                    "caesar",
+                    "Caesar",
+                    0.25,
+                    null
+                ],
+                [
+                    "honey-mustard",
+                    "Honey Mustard",
+                    0.25,
+                    null
+                ],
+                [
+                    "balsamic-glaze",
+                    "Balsamic Glaze",
+                    0.25,
+                    null
+                ],
+                [
+                    "russian-dressing",
+                    "Russian Dressing",
+                    0.25,
+                    null
+                ],
+                [
+                    "spicy-mustard",
+                    "Spicy Mustard",
+                    0.25,
+                    null
+                ],
+                [
+                    "balsamic-vinaigrette",
+                    "Balsamic Vinaigrette",
+                    0.25,
+                    null
+                ],
+                [
+                    "mike’s-hot-honey",
+                    "Mike’s Hot Honey",
+                    0.5,
+                    null
+                ],
+                [
+                    "nando’s-peri-peri",
+                    "Nando’s Peri Peri",
+                    0.5,
+                    null
+                ],
+                [
+                    "garlic-aioli",
+                    "Garlic Aioli",
+                    0.5,
+                    null
+                ],
+                [
+                    "creamy-pesto",
+                    "Creamy Pesto",
+                    0.5,
+                    null
+                ],
+                [
+                    "chipotle-mayo",
+                    "Chipotle Mayo",
+                    0.5,
+                    null
+                ],
+                [
+                    "scallion-oil",
+                    "Scallion Oil",
+                    0.5,
+                    null
+                ],
+                [
+                    "sweet-bbq",
+                    "Sweet BBQ",
+                    0.5,
+                    null
+                ],
+                [
+                    "horseradish-mayo",
+                    "Horseradish Mayo",
+                    0.5,
+                    null
+                ],
+                [
+                    "vegan-mayo",
+                    "Vegan Mayo",
+                    0.5,
+                    null
+                ],
+                [
+                    "vegan-chipotle-mayo",
+                    "Vegan Chipotle Mayo",
+                    0.5,
+                    null
+                ]
+            ]
+        },
+        {
+    "key": "extras",
+    "title": "Stack it higher",
+    "type": "checkbox",
+    "hint": "Extra portions charged at the listed ingredient price.",
+    "options": [
+        [
+            "doubleMeat",
+            "Double selected meats",
+            0
+        ],
+        [
+            "doubleCheese",
+            "Double selected cheeses",
+            0
+        ]
+    ]
+}
     ];
     // Initial selection and reset state.
-    const defaults = () => ({ size: 'regular', bread: 'italian', lettuceWrap: [], proteins: [], cheeses: [], toppings: [], extras: [] });
+    const defaults = () => ({ size: 'regular', bread: 'italian', lettuceWrap: [], proteins: [], cheeses: [], toppings: [], sauces: [], extras: [] });
     let state = defaults(), cart = [];
     const $ = id => document.getElementById(id);
     const money = n => '$' + n.toFixed(2);
-    const base = 8.99;
+    // Base pricing is specified in the size options. Flour wrap price is unconfirmed.
+    const base = 0;
     const selected = (g, v) => Array.isArray(state[g]) ? state[g].includes(v) : state[g] === v;
     const groupByKey = k => groups.find(x => x.key === k);
     const getOption = (g, v) => groupByKey(g).options.find(x => x[0] === v);
@@ -74,7 +479,7 @@
         if (!state.cheeses.length)
             state.extras = state.extras.filter(x => x !== 'doubleCheese');
     }
-    const cost = () => base + groups.reduce((sum, g) => sum + g.options.filter(o => selected(g.key, o[0])).reduce((n, o) => n + o[2], 0), 0);
+    const cost = () => base + groups.reduce((sum, g) => sum + g.options.filter(o => selected(g.key, o[0])).reduce((n, o) => n + o[2], 0), 0) + (state.extras.includes('doubleMeat') ? state.proteins.reduce((n,v)=>n+getOption('proteins',v)[2],0):0) + (state.extras.includes('doubleCheese') ? state.cheeses.reduce((n,v)=>n+getOption('cheeses',v)[2],0):0);
     // Build the ingredient controls.
     function renderOptions() {
         const root = $('builder-options');
@@ -114,7 +519,7 @@
                 text.textContent = o[1];
                 const price = document.createElement('span');
                 price.className = 'opt-price';
-                price.textContent = o[4] || (o[2] ? '+' + money(o[2]) : 'Included');
+                price.textContent = g.key === 'size' ? o[4] + ' · ' + (o[0]==='flour'?'Price TBD':money(o[2])) : g.key==='extras'?'Per selected portion':(o[2] ? '+' + money(o[2]) : 'Included');
                 text.append(price);
                 label.append(text);
                 grid.append(label);
@@ -160,6 +565,7 @@
         else
             a.push('No cheese');
         state.toppings.forEach(v => a.push(getOption('toppings', v)[1]));
+        state.sauces.forEach(v => a.push(getOption('sauces', v)[1]));
         return a.join(' · ');
     }
     const photoRatios = { "italian-bottom": 0.16314199395770393, "italian-top": 0.19469026548672566, "sesame-bottom": 0.1634182908545727, "sesame-top": 0.17664233576642335, "turkey": 0.17888563049853373, "chicken": 0.17761194029850746, "beef": 0.19096209912536444, "provolone": 0.16468842729970326, "cheddar": 0.17391304347826086, "lettuce": 0.22238586156111928, "tomato": 0.16326530612244897, "pickles": 0.15519765739385066, "wholewheat-bottom": 0.16314199395770393, "wholewheat-top": 0.19469026548672566, "wrap-bottom": 0.22238586156111928, "wrap-top": 0.22238586156111928 };
@@ -238,19 +644,28 @@
         const breadBase = state.size === 'flour' ? 'flour-' + (state.bread === 'wholewheat' ? 'wheat' : 'white') : state.lettuceWrap.length ? 'wrap' : state.bread;
         document.querySelector('.preview-info h3').textContent = state.size === 'flour' ? 'Your flour wrap' : state.lettuceWrap.length ? 'Your lettuce wrap' : 'Your ' + getOption('size', state.size)[1].toLowerCase() + ' sub';
         const layers = [breadBase + '-bottom'];
-        state.proteins.forEach(v => layers.push(v));
-        if (state.extras.includes('doubleMeat'))
-            state.proteins.forEach(v => layers.push(v));
-        state.cheeses.forEach(v => layers.push(v));
-        if (state.extras.includes('doubleCheese'))
-            state.cheeses.forEach(v => layers.push(v));
-        ['pickles', 'tomato', 'lettuce'].forEach(v => { if (state.toppings.includes(v))
-            layers.push(v); });
+        // Use existing ingredient photos; never substitute unrelated food photos.
+        const unpictured = [];
+        function addIngredients(group, values) {
+            values.forEach(v => {
+                const option = getOption(group, v);
+                if (option[3]) layers.push(option[3]);
+                else unpictured.push(option[1]);
+            });
+        }
+        addIngredients('proteins', state.proteins);
+        if (state.extras.includes('doubleMeat')) addIngredients('proteins', state.proteins);
+        addIngredients('cheeses', state.cheeses);
+        if (state.extras.includes('doubleCheese')) addIngredients('cheeses', state.cheeses);
+        addIngredients('toppings', state.toppings);
+        addIngredients('sauces', state.sauces);
+        $('unpictured').textContent = unpictured.length ? 'Also selected (not pictured): ' + [...new Set(unpictured)].join(', ') : '';
         layers.push(breadBase + '-top');
         drawSandwich(layers);
         $('selection-summary').textContent = summary();
         $('sandwich-stage').setAttribute('aria-label', 'Sandwich preview: ' + summary());
-        $('live-price').textContent = money(cost());
+        $('live-price').textContent = state.size==='flour' ? 'TBD + '+money(cost()) : money(cost());
+        $('add-demo').disabled = state.size==='flour';
         $('preview-count').textContent = String(layers.length).padStart(2, '0') + ' / LAYERS';
     }
     // Render the local demo order.

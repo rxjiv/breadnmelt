@@ -1869,3 +1869,14 @@ button:focus-visible,summary:focus-visible {
 .ingredient-choice:has(input:disabled):hover {
   border-color: #f4eddf25;
 }
+
+/* Printed menu pricing tables */
+.menu-category { padding: 18px 0; }
+.menu-category h4 { color: var(--sage); font-size: 23px; margin: 12px 0; }
+.menu-table-scroll { overflow-x: auto; }
+.actual-menu { width: 100%; border-collapse: collapse; font-size: 14px; }
+.actual-menu th, .actual-menu td { padding: 12px 8px; border-bottom: 1px solid #ffffff25; text-align: left; }
+.actual-menu td { white-space: nowrap; }
+.actual-menu th small, .menu-line small { display: block; font: 13px/1.5 Arial; color: var(--muted); letter-spacing: 0; text-transform: none; margin-top: 5px; }
+.actual-menu tbody th { width: 52%; }
+.add-demo:disabled { opacity: .45; cursor: not-allowed; }
