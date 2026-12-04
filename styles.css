@@ -1880,3 +1880,67 @@ button:focus-visible,summary:focus-visible {
 .actual-menu th small, .menu-line small { display: block; font: 13px/1.5 Arial; color: var(--muted); letter-spacing: 0; text-transform: none; margin-top: 5px; }
 .actual-menu tbody th { width: 52%; }
 .add-demo:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Featured sandwiches: three category columns, two stacked cards in each. */
+.menu .cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  margin: 30px auto 0;
+  max-width: 1400px;
+  gap: 28px 24px;
+  align-items: stretch;
+}
+.menu .cards .card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 12px 18px;
+  background: #000;
+  border: 1px solid #694a36;
+  min-width: 0;
+}
+.menu .cards .food {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+}
+.menu .cards .food .photo-sub {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.menu .featured-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 6px 4px 0;
+}
+.menu .featured-copy h3 {
+  font-size: clamp(21px, 2.2vw, 30px);
+  margin: 0 0 10px;
+}
+.menu .featured-copy p {
+  margin: 0 0 14px;
+  font-size: 14px;
+}
+.menu .featured-copy small {
+  margin: auto 0 0;
+}
+/* Restore the full-size SVG viewport so every possible stack is centered and fits. */
+.sandwich-stage { position: relative; display: block; overflow: hidden; aspect-ratio: 1.7; }
+.sandwich-stack { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; padding: 0; margin: 0; display: block; filter: none; }
+.sandwich-stack svg { width: 100%; height: 100%; display: block; }
+.ingredient-thumb { display: block; width: 48px; height: 34px; object-fit: contain; flex: 0 0 48px; }
+@media (max-width: 720px) {
+  .menu .cards { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; gap: 20px; }
+  .menu .cards .card { gap: 12px; padding: 12px; }
+  .menu .featured-copy { padding: 5px 8px 10px; }
+  .sandwich-stage { aspect-ratio: 1.6; }
+  .ingredient-thumb { width: 34px; flex-basis: 34px; }
+}
+@media (max-width: 380px) {
+  .ingredient-thumb { width: 27px; flex-basis: 27px; }
+}

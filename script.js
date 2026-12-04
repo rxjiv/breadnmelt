@@ -22,6 +22,69 @@
     assets["flour-white-top"] = "assets/ingredient-flour-white-top.webp";
     assets["flour-wheat-bottom"] = "assets/ingredient-flour-wheat-bottom.webp";
     assets["flour-wheat-top"] = "assets/ingredient-flour-wheat-top.webp";
+    // Transparent ingredient layers and matching selection thumbnails.
+    Object.assign(assets, {
+    "deluxe-ham": "assets/layer-deluxe-ham.webp",
+    "mortadella": "assets/layer-mortadella.webp",
+    "genoa-salami": "assets/layer-genoa-salami.webp",
+    "pepperoni": "assets/layer-pepperoni.webp",
+    "sliced-boiled-egg": "assets/layer-sliced-boiled-egg.webp",
+    "pastrami": "assets/layer-pastrami.webp",
+    "sweet-capicola": "assets/layer-sweet-capicola.webp",
+    "hot-capicola": "assets/layer-hot-capicola.webp",
+    "bacon": "assets/layer-bacon.webp",
+    "egg-salad": "assets/layer-egg-salad.webp",
+    "tuna-salad": "assets/layer-tuna-salad.webp",
+    "chicken-salad": "assets/layer-chicken-salad.webp",
+    "chickpea-salad": "assets/layer-chickpea-salad.webp",
+    "marinated-tofu": "assets/layer-marinated-tofu.webp",
+    "american": "assets/layer-american.webp",
+    "pepper-jack": "assets/layer-pepper-jack.webp",
+    "swiss": "assets/layer-swiss.webp",
+    "shredded-parmesan": "assets/layer-shredded-parmesan.webp",
+    "fresh-mozzarella": "assets/layer-fresh-mozzarella.webp",
+    "vegan-mozzarella": "assets/layer-vegan-mozzarella.webp",
+    "onion": "assets/layer-onion.webp",
+    "spinach": "assets/layer-spinach.webp",
+    "arugula": "assets/layer-arugula.webp",
+    "red-cabbage": "assets/layer-red-cabbage.webp",
+    "cucumber": "assets/layer-cucumber.webp",
+    "sweet-peppers": "assets/layer-sweet-peppers.webp",
+    "spicy-peppers": "assets/layer-spicy-peppers.webp",
+    "semi-dried-tomatoes": "assets/layer-semi-dried-tomatoes.webp",
+    "pickled-jalapeños": "assets/layer-pickled-jalapenos.webp",
+    "sour-cream-n’-onion-chips": "assets/layer-sour-cream-n-onion-chips.webp",
+    "coleslaw": "assets/layer-coleslaw.webp",
+    "olive-salad": "assets/layer-olive-salad.webp",
+    "avocado": "assets/layer-avocado.webp",
+    "mayo": "assets/layer-mayo.webp",
+    "ranch": "assets/layer-ranch.webp",
+    "oil-n’-vinegar": "assets/layer-oil-n-vinegar.webp",
+    "caesar": "assets/layer-caesar.webp",
+    "honey-mustard": "assets/layer-honey-mustard.webp",
+    "balsamic-glaze": "assets/layer-balsamic-glaze.webp",
+    "russian-dressing": "assets/layer-russian-dressing.webp",
+    "spicy-mustard": "assets/layer-spicy-mustard.webp",
+    "balsamic-vinaigrette": "assets/layer-balsamic-vinaigrette.webp",
+    "mike’s-hot-honey": "assets/layer-mikes-hot-honey.webp",
+    "nando’s-peri-peri": "assets/layer-nandos-peri-peri.webp",
+    "garlic-aioli": "assets/layer-garlic-aioli.webp",
+    "creamy-pesto": "assets/layer-creamy-pesto.webp",
+    "chipotle-mayo": "assets/layer-chipotle-mayo.webp",
+    "scallion-oil": "assets/layer-scallion-oil.webp",
+    "sweet-bbq": "assets/layer-sweet-bbq.webp",
+    "horseradish-mayo": "assets/layer-horseradish-mayo.webp",
+    "vegan-mayo": "assets/layer-vegan-mayo.webp",
+    "vegan-chipotle-mayo": "assets/layer-vegan-chipotle-mayo.webp",
+    "salt-&-pepper": "assets/layer-salt-and-pepper.webp"
+});
+    const thumbAssets = {
+        "italian": assets["italian-top"],
+        "wholewheat": assets["wholewheat-top"],
+        "wrap": assets["lettuce"],
+        "doubleMeat": assets["beef"],
+        "doubleCheese": assets["cheddar"]
+    };
     // Builder options and example prices.
     const groups = [
         { key: 'size', title: 'Choose your size', type: 'radio', options: [
@@ -53,31 +116,31 @@
                     "deluxe-ham",
                     "Deluxe Ham",
                     1.5,
-                    null
+                    "deluxe-ham"
                 ],
                 [
                     "mortadella",
                     "Mortadella",
                     1.5,
-                    null
+                    "mortadella"
                 ],
                 [
                     "genoa-salami",
                     "Genoa Salami",
                     1.5,
-                    null
+                    "genoa-salami"
                 ],
                 [
                     "pepperoni",
                     "Pepperoni",
                     1.5,
-                    null
+                    "pepperoni"
                 ],
                 [
                     "sliced-boiled-egg",
                     "Sliced Boiled Egg",
                     1.5,
-                    null
+                    "sliced-boiled-egg"
                 ],
                 [
                     "roast-chicken",
@@ -101,55 +164,55 @@
                     "pastrami",
                     "Pastrami",
                     2.5,
-                    null
+                    "pastrami"
                 ],
                 [
                     "sweet-capicola",
                     "Sweet Capicola",
                     2.5,
-                    null
+                    "sweet-capicola"
                 ],
                 [
                     "hot-capicola",
                     "Hot Capicola",
                     2.5,
-                    null
+                    "hot-capicola"
                 ],
                 [
                     "bacon",
                     "Bacon",
                     2.5,
-                    null
+                    "bacon"
                 ],
                 [
                     "egg-salad",
                     "Egg Salad",
                     2.5,
-                    null
+                    "egg-salad"
                 ],
                 [
                     "tuna-salad",
                     "Tuna Salad",
                     2.5,
-                    null
+                    "tuna-salad"
                 ],
                 [
                     "chicken-salad",
                     "Chicken Salad",
                     2.5,
-                    null
+                    "chicken-salad"
                 ],
                 [
                     "chickpea-salad",
                     "Chickpea Salad",
                     2.5,
-                    null
+                    "chickpea-salad"
                 ],
                 [
                     "marinated-tofu",
                     "Marinated Tofu",
                     2.5,
-                    null
+                    "marinated-tofu"
                 ]
             ]
         },
@@ -163,7 +226,7 @@
                     "american",
                     "American",
                     1.25,
-                    null
+                    "american"
                 ],
                 [
                     "provolone",
@@ -175,25 +238,25 @@
                     "pepper-jack",
                     "Pepper Jack",
                     1.25,
-                    null
+                    "pepper-jack"
                 ],
                 [
                     "swiss",
                     "Swiss",
                     1.25,
-                    null
+                    "swiss"
                 ],
                 [
                     "shredded-parmesan",
                     "Shredded Parmesan",
                     1.25,
-                    null
+                    "shredded-parmesan"
                 ],
                 [
                     "fresh-mozzarella",
                     "Fresh Mozzarella",
                     1.5,
-                    null
+                    "fresh-mozzarella"
                 ],
                 [
                     "vegan-cheddar",
@@ -205,7 +268,7 @@
                     "vegan-mozzarella",
                     "Vegan Mozzarella",
                     1.5,
-                    null
+                    "vegan-mozzarella"
                 ]
             ]
         },
@@ -231,37 +294,37 @@
                     "onion",
                     "Onion",
                     0,
-                    null
+                    "onion"
                 ],
                 [
                     "salt-&-pepper",
                     "Salt & Pepper",
                     0,
-                    null
+                    "salt-&-pepper"
                 ],
                 [
                     "spinach",
                     "Spinach",
                     0.25,
-                    null
+                    "spinach"
                 ],
                 [
                     "arugula",
                     "Arugula",
                     0.25,
-                    null
+                    "arugula"
                 ],
                 [
                     "red-cabbage",
                     "Red Cabbage",
                     0.25,
-                    null
+                    "red-cabbage"
                 ],
                 [
                     "cucumber",
                     "Cucumber",
                     0.25,
-                    null
+                    "cucumber"
                 ],
                 [
                     "pickles",
@@ -273,49 +336,49 @@
                     "sweet-peppers",
                     "Sweet Peppers",
                     0.5,
-                    null
+                    "sweet-peppers"
                 ],
                 [
                     "spicy-peppers",
                     "Spicy Peppers",
                     0.5,
-                    null
+                    "spicy-peppers"
                 ],
                 [
                     "semi-dried-tomatoes",
                     "Semi Dried Tomatoes",
                     0.5,
-                    null
+                    "semi-dried-tomatoes"
                 ],
                 [
                     "pickled-jalapeños",
                     "Pickled Jalapeños",
                     0.5,
-                    null
+                    "pickled-jalapeños"
                 ],
                 [
                     "sour-cream-n’-onion-chips",
                     "Sour Cream N’ Onion Chips",
                     0.5,
-                    null
+                    "sour-cream-n’-onion-chips"
                 ],
                 [
                     "coleslaw",
                     "Coleslaw",
                     1,
-                    null
+                    "coleslaw"
                 ],
                 [
                     "olive-salad",
                     "Olive Salad",
                     1,
-                    null
+                    "olive-salad"
                 ],
                 [
                     "avocado",
                     "Avocado",
                     1,
-                    null
+                    "avocado"
                 ]
             ]
         },
@@ -329,115 +392,115 @@
                     "mayo",
                     "Mayo",
                     0.25,
-                    null
+                    "mayo"
                 ],
                 [
                     "ranch",
                     "Ranch",
                     0.25,
-                    null
+                    "ranch"
                 ],
                 [
                     "oil-n’-vinegar",
                     "Oil N’ Vinegar",
                     0.25,
-                    null
+                    "oil-n’-vinegar"
                 ],
                 [
                     "caesar",
                     "Caesar",
                     0.25,
-                    null
+                    "caesar"
                 ],
                 [
                     "honey-mustard",
                     "Honey Mustard",
                     0.25,
-                    null
+                    "honey-mustard"
                 ],
                 [
                     "balsamic-glaze",
                     "Balsamic Glaze",
                     0.25,
-                    null
+                    "balsamic-glaze"
                 ],
                 [
                     "russian-dressing",
                     "Russian Dressing",
                     0.25,
-                    null
+                    "russian-dressing"
                 ],
                 [
                     "spicy-mustard",
                     "Spicy Mustard",
                     0.25,
-                    null
+                    "spicy-mustard"
                 ],
                 [
                     "balsamic-vinaigrette",
                     "Balsamic Vinaigrette",
                     0.25,
-                    null
+                    "balsamic-vinaigrette"
                 ],
                 [
                     "mike’s-hot-honey",
                     "Mike’s Hot Honey",
                     0.5,
-                    null
+                    "mike’s-hot-honey"
                 ],
                 [
                     "nando’s-peri-peri",
                     "Nando’s Peri Peri",
                     0.5,
-                    null
+                    "nando’s-peri-peri"
                 ],
                 [
                     "garlic-aioli",
                     "Garlic Aioli",
                     0.5,
-                    null
+                    "garlic-aioli"
                 ],
                 [
                     "creamy-pesto",
                     "Creamy Pesto",
                     0.5,
-                    null
+                    "creamy-pesto"
                 ],
                 [
                     "chipotle-mayo",
                     "Chipotle Mayo",
                     0.5,
-                    null
+                    "chipotle-mayo"
                 ],
                 [
                     "scallion-oil",
                     "Scallion Oil",
                     0.5,
-                    null
+                    "scallion-oil"
                 ],
                 [
                     "sweet-bbq",
                     "Sweet BBQ",
                     0.5,
-                    null
+                    "sweet-bbq"
                 ],
                 [
                     "horseradish-mayo",
                     "Horseradish Mayo",
                     0.5,
-                    null
+                    "horseradish-mayo"
                 ],
                 [
                     "vegan-mayo",
                     "Vegan Mayo",
                     0.5,
-                    null
+                    "vegan-mayo"
                 ],
                 [
                     "vegan-chipotle-mayo",
                     "Vegan Chipotle Mayo",
                     0.5,
-                    null
+                    "vegan-chipotle-mayo"
                 ]
             ]
         },
@@ -507,10 +570,11 @@
                 input.value = o[0];
                 input.checked = selected(g.key, o[0]);
                 label.append(input);
-                if (o[3]) {
+                const thumbSrc = thumbAssets[o[0]] || (o[3] ? assets[o[3]] : null);
+                if (thumbSrc) {
                     const img = document.createElement('img');
                     img.className = 'ingredient-thumb';
-                    img.src = assets[o[3]];
+                    img.src = thumbSrc;
                     img.alt = '';
                     label.append(img);
                 }
@@ -570,6 +634,61 @@
     }
     const photoRatios = { "italian-bottom": 0.16314199395770393, "italian-top": 0.19469026548672566, "sesame-bottom": 0.1634182908545727, "sesame-top": 0.17664233576642335, "turkey": 0.17888563049853373, "chicken": 0.17761194029850746, "beef": 0.19096209912536444, "provolone": 0.16468842729970326, "cheddar": 0.17391304347826086, "lettuce": 0.22238586156111928, "tomato": 0.16326530612244897, "pickles": 0.15519765739385066, "wholewheat-bottom": 0.16314199395770393, "wholewheat-top": 0.19469026548672566, "wrap-bottom": 0.22238586156111928, "wrap-top": 0.22238586156111928 };
     ['white', 'wheat'].forEach(k => ['bottom', 'top'].forEach(side => { photoRatios['flour-' + k + '-' + side] = 142 / 680; }));
+    Object.assign(photoRatios, {
+    "deluxe-ham": 0.154412,
+    "mortadella": 0.154412,
+    "genoa-salami": 0.154412,
+    "pepperoni": 0.154412,
+    "sliced-boiled-egg": 0.154412,
+    "pastrami": 0.154412,
+    "sweet-capicola": 0.154412,
+    "hot-capicola": 0.154412,
+    "bacon": 0.154412,
+    "egg-salad": 0.154412,
+    "tuna-salad": 0.154412,
+    "chicken-salad": 0.154412,
+    "chickpea-salad": 0.132353,
+    "marinated-tofu": 0.132353,
+    "american": 0.132353,
+    "pepper-jack": 0.132353,
+    "swiss": 0.132353,
+    "shredded-parmesan": 0.114706,
+    "fresh-mozzarella": 0.132353,
+    "vegan-mozzarella": 0.132353,
+    "onion": 0.114706,
+    "spinach": 0.114706,
+    "arugula": 0.114706,
+    "red-cabbage": 0.142647,
+    "cucumber": 0.142647,
+    "sweet-peppers": 0.142647,
+    "spicy-peppers": 0.142647,
+    "semi-dried-tomatoes": 0.142647,
+    "pickled-jalapeños": 0.142647,
+    "sour-cream-n’-onion-chips": 0.142647,
+    "coleslaw": 0.142647,
+    "olive-salad": 0.142647,
+    "avocado": 0.147059,
+    "mayo": 0.061765,
+    "ranch": 0.061765,
+    "oil-n’-vinegar": 0.061765,
+    "caesar": 0.061765,
+    "honey-mustard": 0.061765,
+    "balsamic-glaze": 0.061765,
+    "russian-dressing": 0.061765,
+    "spicy-mustard": 0.061765,
+    "balsamic-vinaigrette": 0.061765,
+    "mike’s-hot-honey": 0.061765,
+    "nando’s-peri-peri": 0.061765,
+    "garlic-aioli": 0.061765,
+    "creamy-pesto": 0.061765,
+    "chipotle-mayo": 0.061765,
+    "scallion-oil": 0.061765,
+    "sweet-bbq": 0.061765,
+    "horseradish-mayo": 0.061765,
+    "vegan-mayo": 0.061765,
+    "vegan-chipotle-mayo": 0.061765,
+    "salt-&-pepper": 0.038235
+});
     const SVG_NS = 'http://www.w3.org/2000/svg';
     let previousKeys = new Set();
     // Render and fit the ingredient stack inside the preview.
@@ -586,7 +705,8 @@
             const width = W * lengthFactor * (key.startsWith('wrap') ? 1.0 : key === 'lettuce' ? 0.98 : 1);
             const h = width * photoRatios[key];
             // Overlap the photos so the filling is compact and the bread stays visible.
-            const overlap = index ? Math.min(previousHeight, h) * (key.endsWith('-top') ? .45 : .54) : 0;
+            const isSauce = groupByKey('sauces').options.some(option => option[0] === key) || key === 'salt-&-pepper';
+            const overlap = index ? Math.min(previousHeight, h) * (isSauce ? .24 : key.endsWith('-top') ? .40 : .48) : 0;
             const bottom = height - overlap;
             height = bottom + h;
             previousHeight = h;
